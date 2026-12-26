@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1c34">
+  <meta name="description" content="A little sailing puzzle. Steer two boats home, one wind apart.">
+  <title>One Wind Behind</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%230e3145'/%3E%3Cpath d='M28 7Q44 17 52 37H28ZM23 16L9 37H23Z' fill='%23ffca66'/%3E%3Cpath d='M7 41H57L44 52H19Z' fill='%2368e7df'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="chart.css">
+  <script defer src="tide.js"></script>
+  
+  
+</head>
+<body>
+  <div id="horizon" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <svg class="definitions" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true"><defs>
+    <symbol id="icon-up" viewBox="0 0 24 24">
+      <path d="M3 14 12 5 21 14M3 19l9-9 9 9" fill="none" stroke="currentColor" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-dir" viewBox="0 0 24 24">
+      <path d="M12 21V3M4 11l8-8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-hold" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="12" cy="4.8" r="2.6"/><path d="M12 7.5V21M7 10.5H17M3 14q0 5 9 7 9-2 9-7M2 17l1-3 3 2M22 17l-1-3-3 2"/>
+      </g>
+    </symbol>
+    <symbol id="icon-chart" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M2 6L8 3L16 6L22 3V18L16 21L8 18L2 21ZM8 3V18M16 6V21"/>
+      </g>
+    </symbol>
+    <symbol id="icon-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+      <path d="M8.8 9a3.25 3.25 0 1 1 5.1 2.65C12.5 12.5 12 13 12 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="12" cy="17.25" r="1.15" fill="currentColor"/>
+    </symbol>
+    <symbol id="icon-undo" viewBox="0 0 24 24">
+      <path d="M3 9h11a6 6 0 0 1 0 12h-3M9 3L3 9l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-reset" viewBox="0 0 24 24">
+      <path d="M4 9V3M4 9h6M4.5 8.4A8.5 8.5 0 1 1 4 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-hint" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M9 16Q9 14 7 12a6.2 6.2 0 1 1 10 0q-2 2-2 4ZM9 19h6M11 22h2M13.4 5.4q2 .6 2.1 2.7"/>
+      </g>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M5 5L19 19M5 19L19 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path d="M12 1L15.4 8L23 9L17.5 14.5L18.7 22L12 18.3L5.3 22L6.5 14.5L1 9L8.6 8Z" fill="currentColor" stroke="currentColor" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-twinkle" viewBox="0 0 24 24">
+      <path d="M12 0Q13.3 10 22 12Q13.3 14 12 24Q10.7 14 2 12Q10.7 10 12 0Z" fill="currentColor"/>
+    </symbol>
+  </defs></svg>
+  <div aria-hidden="true" id="art"></div>
+
+  <div class="page">
+    <header class="masthead">
+      <div class="wordmark">
+        <svg viewBox="0 0 65 56" class="emblem" aria-hidden="true">
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 40C19 25 30 55 54 35M12 46C26 39 36 57 58 40" stroke="#71d9cf" stroke-width="2.8"/>
+            <path d="M31 6Q46 20 51 31L31 35Z" fill="#ffd175" stroke="#ffe7ac" stroke-width="1"/>
+            <path d="M26 13L13 30 26 33Z" fill="#ffeeb9"/>
+            <path d="M9 34L23 17" stroke="#ffda8e" stroke-width="1.2"/>
+            <path d="M26 7Q19 2 12 11L25 10Z" fill="#e6ab54"/>
+            <path d="M46 0Q47 8 53 9Q47 10 46 18Q45 10 39 9Q45 8 46 0" fill="#fff4bd"/>
+          </g>
+        </svg>
+        <span>One Wind <em>Behind</em></span><span class="demo" id="demoLabel" hidden>Demo</span>
+      </div>
+      <nav class="nav" aria-label="Voyage">
+        <button id="charts" title="Choose a crossing" aria-label="Choose a crossing" aria-keyshortcuts="l">
+          <svg aria-hidden="true"><use href="#icon-chart"/></svg><span>Crossings</span>
+        </button>
+        <button id="help" title="How to play" aria-label="How to play" aria-keyshortcuts="?">
+          <svg aria-hidden="true"><use href="#icon-help"/></svg><span>How to play</span>
+        </button>
+      </nav>
+    </header>
+    <main class="deck">
+      <section class="plot" aria-label="Sailing chart">
+        <div class="board-wrap">
+          <svg id="board" viewBox="0 0 620 620" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sailing chart" aria-describedby="chartDetails" tabindex="0"></svg>
+          <p id="chartDetails" class="sr-only"></p>
+        </div>
+        <div class="actions" role="group" aria-label="Crossing controls">
+          <button id="undo" disabled title="Undo last turn (U)" aria-keyshortcuts="u z">
+            <svg aria-hidden="true"><use href="#icon-undo"/></svg><span>Undo</span>
+          </button>
+          <span class="divider" aria-hidden="true"></span>
+          <button id="reset" disabled title="Restart crossing (R)" aria-keyshortcuts="r">
+            <svg aria-hidden="true"><use href="#icon-reset"/></svg><span>Restart</span>
+          </button>
+          <span class="divider" aria-hidden="true"></span>
+          <button id="hint" title="Suggest the next move (H)" aria-keyshortcuts="h">
+            <svg aria-hidden="true"><use href="#icon-hint"/></svg><span>Hint</span>
+          </button>
+        </div>
+      </section>
+      <section class="bridge" aria-label="Helm">
+        <div class="brief">
+          <div class="overline">
+            <span class="crossing">Crossing <span id="levelNumber">01</span><span class="level-total"> / <span id="total"></span></span></span>
+            <span class="rule" aria-hidden="true"></span>
+            <span class="score"><span id="turns">0</span> <span id="turnLabel">turns</span><span class="par" id="par"></span></span>
+          </div>
+          <h1 id="heading"></h1>
+          <p id="mission"></p>
+        </div>
+        <div class="pilot">
+          <div class="rudder" role="group" aria-label="Steer Gold or hold for one turn">
+            <div class="brass-wheel" id="compass" aria-hidden="true"></div>
+            <button class="wind north" data-wind="U" title="Sail up" aria-label="Sail up" aria-keyshortcuts="ArrowUp w">
+              <svg aria-hidden="true"><use href="#icon-up"/></svg>
+            </button>
+            <button class="wind east" data-wind="R" title="Sail right" aria-label="Sail right" aria-keyshortcuts="ArrowRight d">
+              <svg aria-hidden="true"><use href="#icon-up"/></svg>
+            </button>
+            <button class="wind south" data-wind="D" title="Sail down" aria-label="Sail down" aria-keyshortcuts="ArrowDown s">
+              <svg aria-hidden="true"><use href="#icon-up"/></svg>
+            </button>
+            <button class="wind west" data-wind="L" title="Sail left" aria-label="Sail left" aria-keyshortcuts="ArrowLeft a">
+              <svg aria-hidden="true"><use href="#icon-up"/></svg>
+            </button>
+            <button class="wind center" data-wind="." title="Hold Gold for one turn (Space)" aria-label="Hold Gold for one turn" aria-keyshortcuts="Space">
+              <svg aria-hidden="true"><use href="#icon-hold"/></svg><span>Hold</span>
+            </button>
+          </div>
+          <div class="signals">
+            <div class="signal">
+              <svg viewBox="-51 -51 102 102" aria-hidden="true"><use href="#boatA"/></svg>
+              <div><strong class="gold">Gold</strong><p>Moves now.</p></div>
+            </div>
+            <div class="signal">
+              <svg viewBox="-51 -51 102 102" aria-hidden="true"><use href="#boatB"/></svg>
+              <div><strong class="blue">Blue</strong><p>Copies your last move.</p></div>
+            </div>
+            <div class="pending" aria-label="Blue’s next move">
+              <span>Blue next</span><span id="nextWind" class="next-wind"></span>
+            </div>
+          </div>
+        </div>
+        <div class="tip-area">
+          <div class="note" id="note">
+            <svg aria-hidden="true"><use href="#icon-twinkle"/></svg>
+            <p id="tip" role="status" aria-live="polite"></p>
+          </div>
+          <button class="primary" id="continue" hidden>Continue</button>
+        </div>
+        <p class="keys"><span class="keyboard">Arrow keys or WASD to steer · Space to hold</span><span class="touch">Swipe the sea or tap the compass to steer.</span></p>
+      </section>
+    </main>
+    <noscript>This game needs JavaScript enabled. It plays offline and does not request network access.</noscript>
+  </div>
+
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div class="paper">
+      <button type="button" class="close-sheet" aria-label="Close" id="close">
+        <svg aria-hidden="true"><use href="#icon-close"/></svg>
+      </button>
+      <div id="sheetContent"></div>
+    </div>
+  </dialog>
+  <span id="live" class="sr-only" aria-live="polite"></span>
+</body>
+</html>
