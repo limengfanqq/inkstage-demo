@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08162a">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Two boats. One delayed move. A tiny sailing puzzle playable with different input devices.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'unsafe-inline'; script-src 'sha256-1wHk6Q8hjk9mXvF8G05bN2X32T0lpPfFPVFJEhi426Y='; base-uri 'none'; form-action 'none';">
+<title>One Wind Behind · Artwork & controls</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#08162a;color:#e4f3f5;font:16px/1.6 system-ui,sans-serif}
+main{max-width:1110px;margin:auto;padding:clamp(18px,4vw,54px)}
+nav,figcaption{display:flex;gap:12px;justify-content:space-between;align-items:center}
+nav span,dt{color:#f6ce8b;letter-spacing:.15em;font-size:11px;font-weight:700;text-transform:uppercase}
+nav a{background:#f8dfa7;color:#132946;padding:9px 18px;border-radius:8px;font-weight:700;text-decoration:none}
+a{color:#8ce5e2;text-underline-offset:4px}
+h1{font:normal clamp(41px,6vw,70px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:38px 0 14px;color:#ffefca}
+h1 em{font-weight:normal;color:#98e9e7}
+p{max-width:67ch;color:#bed5e1;margin:0 0 18px}
+section{display:grid;grid-template-columns:1.7778fr 1fr;gap:24px;margin:32px 0}
+figure{margin:0;min-width:0}
+img{display:block;width:100%;height:auto;border-radius:12px;background:#102d48;box-shadow:0 0 0 1px #ffffff13}
+figcaption{font-size:13px;margin:12px 0}
+dl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px;margin:28px 0;padding:24px 0;border-block:1px solid #254059}
+dd{margin:9px 0 0;font-size:15px}
+footer,footer p{font-size:13px;color:#9ab8cb}
+footer p{max-width:86ch;margin-top:10px}
+a:focus-visible{outline:3px solid white;outline-offset:3px}
+@media(max-width:700px){section,dl{grid-template-columns:1fr;gap:15px}figure+figure{max-width:275px}nav span{letter-spacing:.1em}nav a{font-size:14px;padding:7px 12px}h1{margin:30px 0 12px}}
+</style>
+</head><body><main>
+<nav><span>HTML5 &nbsp; / &nbsp; Solo puzzle</span><a href="./">Play 3 crossings ↗</a></nav>
+<h1>One Wind <em>Behind</em></h1>
+<p>Give Gold a direction. Blue follows your previous move. Line up both boats with their lighthouses on the same turn, even if it means holding still.</p>
+<section aria-label="Artwork for review">
+<figure><img id="wide" width="1600" height="900" alt="One Wind Behind, two boats sailing in a moonlit cove"><figcaption>1600 × 900 banner <a id="wide-link" hidden>View PNG ↗</a></figcaption></figure>
+<figure><img id="square" width="512" height="512" alt="Gold leads the turquoise boat under a pair of stars"><figcaption>512 × 512 icon <a id="square-link" hidden>View PNG ↗</a></figcaption></figure>
+</section>
+<p id="status" role="status">Drawing the artwork in your browser…</p>
+<dl><div><dt>Keyboard</dt><dd>Steer with the arrows or WASD. Space holds position. U undoes a turn.</dd></div>
+<div><dt>Touch or pointer</dt><dd>Swipe the chart or tap a compass arrow. Tap the anchor to wait a turn.</dd></div>
+<div><dt>Build</dt><dd>The demo opens three crossings. The full set has 18. No account, sound or external SDK required.</dd></div></dl>
+<footer>Developer &nbsp; <a href="https://github.com/limengfanqq">limengfanqq</a>
+<p>Illustrations use the game's own SVG shapes. Created with Codex assistance, including code, artwork and level testing. These previews are for evaluation. Please ask before publishing or embedding them.</p></footer>
+</main><script>(()=>{const V=(e,t)=>Array.from({length:e},(a,l)=>t(l)).join(""),c=e=>Math.round(e*10)/10,d=(e,t)=>c(e)+" "+c(t);function O(e){let t=e>>>0;return()=>(t=Math.imul(t,1664525)+1013904223>>>0)/4294967296}function h(e,t,a,l="#fff2c4"){return`<path transform="translate(${d(e,t)}) scale(${c(a)})"
+       d="M0-1Q.1-.12.78 0Q.1.11 0 1Q-.1.11-.78 0Q-.1-.12 0-1" fill="${l}"/>`}function M(e,t,a='x1="0" x2="0" y1="0" y2="1"',l="linearGradient"){return`<${l} id="${e}" ${a}>${t.map(([g,L,s=1])=>`<stop offset="${g}" stop-color="${L}" stop-opacity="${s}"/>`).join("")}</${l}>`}const A=(e,t,a="")=>M(e,t,a,"radialGradient"),q=(e,t,a=1)=>A(e,[[0,t,a],[.44,t,a*.38],[1,t,0]]);function w(e,t,a,l){return`<g fill="${l}" transform="translate(${d(e,t)}) scale(${a/100})">
+      <path d="M-2 1L-1-52H1L2 1Z"/>
+      <path d="M0-100L-6-77L-4-77L-11-57L-6-58L-14-42L-10-43L-19-26L-13-27L-23-9Q-9-11 0-15Q10-9 21-8L13-23L18-22L9-43L14-41L7-57L10-56L4-76L6-75Z"/>
+    </g>`}function z(e=0){const t=O(76255),a=[["#081530","#173861","#33859b","#81bec1","#0d3d5a","#091a35"],["#091a35","#185168","#299c99","#d0d5a1","#0c4357","#081c32"],["#130f32","#413e79","#7c779d","#edb68e","#21365b","#0e1934"],["#0b1a36","#373963","#ae7184","#f8bd89","#163954","#0b1833"],["#0a1b39","#354777","#bf747f","#ffd898","#234464","#101b35"],["#162445","#455b82","#d48f80","#f9dcae","#25495c","#102038"]][Math.min(e,5)],[l,g,L,s,G,u]=a;let k="",p="",m="",E="",v="";for(let o=0;o<325;o++){const n=t()*1600,r=t()*450,f=t();k+=f<.916?`<circle cx="${c(n)}" cy="${c(r)}" r="${c(.45+t()*1.3)}"
+          fill="${o%7===0?"#f9d596":"#defff6"}" opacity="${c(.2+t()*.7)}"/>`:`<g class="twinkle" style="animation-delay:-${c(t()*5)}s">${h(n,r,3+t()*5)}</g>`}for(let o=0;o<16;o++){const n=t()*1830-200,r=140+t()*340,f=.43+t()*1.55;m+=`<g transform="translate(${d(n,r)}) scale(${f} ${c(.2+t()*.84)})" fill="${s}" opacity="${.04+t()*.14}">
+        <path d="M0 11Q16 1 60 2Q85-25 123-19Q134-60 198-56Q224-52 232-30Q269-33 278-12Q315-11 337 7L463 14L267 13L221 11L129 14Z"/>
+        <path d="M18 24L205 19L262 22L123 25ZM277 19L391 18L365 21Z"/></g>`}for(let o=0;o<4;o++){let n="M-50 625";const r=["#456385","#264d70","#1b3858","#122c4a"][o],f=[];for(let i=-1;i<45;i++){const $=39*i,y=Math.exp(-(($-1325)**2)/49e3),Z=315+o*62+y*135+Math.sin(i*.67+o*3)*42+t()*46;n+="L"+d($,Z),f.push([$,Z])}if(p+=`<path d="${n}V625Z" fill="${r}" opacity="${.48+o*.13}"/>`,o>1)for(let i=0;i<f.length-1;i++){const[$,y]=f[i],Z=f[i+1][1]-y;for(let b=0;b<5;b++)p+=w($+b*7.8,y+Z*b/5+4,7+t()*25,r)}}for(let o=0;o<615;o++){const n=t()*1690-50,r=575+t()*440,f=.57+(r-575)/320,i=(3+t()*57)*f,$=Math.abs(n-1450)<(85+.35*(r-575))*t(),y=$?"#f9d291":o%3===0?"#051f39":"#7bd2c9";E+=`<path d="M${d(n,r)}q${d(i*.33,-t()*5)} ${d(i,0)}q${d(-i*.72,t()*3)} ${d(-i,0)}"
+         fill="${y}" opacity="${.08+t()*($?.58:.23)}"/>`}v+=`<g transform="translate(1470 468)">
+      <path d="M-100 108L-85 102L-70 70L-30 55L-7 35L47 25L68 10L147 5L175 145L-84 126Z" fill="#10263c"/>
+      <path d="M-89 102L-70 70L-30 55L-7 35L40 28L-15 55L-33 87L-29 62L-59 74L-77 110ZM43 56L67 20L91 12L78 45L56 69L62 42Z" fill="#345570"/>
+      <path d="M-135 117Q-80 111-42 119L28 125L67 141Q-15 132-104 131L-69 125Z" fill="#94d6d0" opacity=".45"/>
+      ${V(11,o=>w(37+o*11,41-o*5,52+t()*78,"#0a2133"))}
+      <g transform="translate(-8 23)">
+        <path d="M-13 27L-6-64L7-64L14 12L0 17Z" fill="#143346"/>
+        <path d="M-12 26L-6-62L1-62L-4 20Z" fill="#c8c7a7"/>
+        <path d="M-9-24L-1-30V-15L-10-9ZM-7-51L0-56V-47L-8-39Z" fill="#bb7456"/>
+        <path d="M-11-63H12L10-59H-10ZM-11-76L0-86L12-76Z" fill="#142039"/>
+        <path d="M-8-65V-75H9V-65Z" fill="#ffd787"/>
+        <path d="M-8-76V-63M4-76V-63M8-76V-63M0-84V-90" stroke="#112f43" stroke-width="2"/>
+        <path d="M-5-70L-301-112L-275-51Z" fill="url(#beam)" />
+        <circle cx="-4" cy="-70" r="43" fill="url(#skyGold)"/>
+        ${h(-4,-70,8)}
+      </g>
+      <path d="M-55 65V45L-47 38L-23 40V57Z" fill="#132c3f"/>
+      <path d="M-60 47L-48 35L-29 35L-18 45L-42 46L-48 40L-54 47Z" fill="#ae6456"/>
+      <path d="M-51 49H-47V57H-51ZM-39 48H-34V54H-39Z" fill="#ffc767"/>
+    </g>`;for(let o=0;o<2;o++){const n=o?"#07182c":"#0a253b";v+=`<g transform="translate(${o?1600:0} ${o?835:739}) scale(${o?-1:1} 1)">
+        <path d="M0-137L35-82L79-53L121-18L171 7L190 59L237 115L307 144L378 206L550 286H0Z" fill="${n}"/>
+        ${V(21,r=>w(r*9,-73+r*8,t()*(206-r*7)+44,n))}
+        <path d="M0-13Q73 33 92 100Q233 94 275 211L486 320H0Z" fill="#071728"/>
+        ${V(17,r=>w(r*10,r*8+48,t()*180+60,"#071728"))}
+      </g>`}return`<svg aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        ${M("sky",[[0,l],[.24,g],[.49,L],[.59,s],[1,u]])}
+        ${M("ocean",[[0,G],[1,u]])}
+        ${M("beam",[[0,"#ffd88c",0],[1,"#ffedba",.48]],'x1="0" x2="1" y1="0" y2="0"')}
+        ${A("sunshine",[[0,s,.9],[.23,s,.25],[1,s,0]])}
+        ${q("skyGold","#ffbf64")}
+        ${M("luna",[[0,"#fff7c9"],[1,"#efbe75"]])}
+      </defs>
+      <path fill="url(#sky)" d="M0 0H1600V1000H0Z"/>
+      <circle cx="1478" cy="241" r="476" fill="url(#sunshine)"/>
+      ${k}
+      <g transform="translate(1478 241) scale(.91)">
+        <circle fill="url(#sunshine)" r="158"/>
+        <circle fill="none" stroke="#fff8b9" stroke-width="1.3" opacity=".17" r="97"/>
+        <circle fill="none" stroke="#fff8b9" stroke-dasharray="1 7" stroke-width="2" opacity=".28" r="106"/>
+        <circle r="78" fill="url(#luna)"/>
+        <path d="M-67-35Q-58-52-37-51L-43-32Q-22-18-31-4Q-61-12-69-1Q-76-12-67-35M-30 58Q-19 49-13 30Q-2 33 9 29L16 42Q5 59-6 61Z" fill="#dc9e63" opacity=".14"/>
+        <path d="M13-43Q20-53 36-55L46-45L31-33Z" fill="#fffad3" opacity=".38"/>
+      </g>
+      ${m}${p}
+      <path fill="url(#ocean)" d="M0 568H1600V1000H0Z"/>
+      <ellipse fill="url(#sunshine)" cx="1430" cy="570" rx="200" ry="370" opacity=".47"/>
+      ${E}${v}
+      <g fill="none" stroke="#112846" stroke-width="3.5" stroke-linecap="round">
+        <path transform="translate(42 0)" d="M1336 301q12-3 21 5q2-9 15-12M1283 332q9-1 13 5q7-11 16-11M1396 334q8-4 15 1q6-9 16-10"/>
+      </g>
+    </svg>`}const H={A:{shine:"#fff8c9",high:"#ffdf77",color:"#ffb534",shade:"#d26724",dark:"#78381f",pop:"#ffe29c"},B:{shine:"#e2ffff",high:"#83f8ed",color:"#25dbdb",shade:"#168abc",dark:"#17467c",pop:"#75f5ed"}};function C(e){const t=H[e];return`<g transform="scale(${e==="A"?1:-1} 1)" stroke="#102540" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-35 12Q-12 25 42 10L31 28Q25 36 3 36L-23 34Q-29 32-35 12Z"
+        fill="url(#hull${e})" stroke-width="3.8"/>
+      <path d="M-32 18Q-8 24 39 16L36 20Q-6 29-31 22Z" fill="${t.shine}" stroke="none"/>
+      <path d="M-23 30L27 30L20 34L-18 33Z" fill="${t.dark}" stroke="none" opacity=".78"/>
+      <path d="M-26 14L-24 7H-11L-9 15" fill="#845735" stroke-width="2.5"/>
+      <path d="M-7-36V16" stroke-width="4.8"/>
+      <path d="M-7-37V15" stroke="#ddac69" stroke-width="2.2"/>
+      <path d="M-7-43Q-14-49-31-43L-25-38L-31-32Q-21-38-7-34Z" fill="${t.color}" stroke-width="2.4"/>
+      <path d="M-25-42L-9-41" stroke="${t.shine}" stroke-width="1.7"/>
+      <path d="M-11-26L-34 6L-12 8Q-15-9-11-26Z" fill="${t.shine}" stroke-width="2.5"/>
+      <path d="M-15-16L-28 4L-16 5L-20 1Z" fill="${t.color}" stroke="none"/>
+      <path d="M-3-37Q17-25 33 5Q14 3-3 11Q4-11-3-37Z" fill="url(#sail${e})" stroke-width="3"/>
+      <path d="M1-32Q13-20 22 0Q9 1 2 5Q11-9 1-32Z" fill="${t.high}" stroke="none" opacity=".42"/>
+      <path d="M-1-34Q9-24 13-18" fill="none" stroke="${t.shine}" stroke-width="2"/>
+      <path d="M-1 8Q14-1 30 3" fill="none" stroke="${t.shine}" stroke-width="1.8"/>
+      ${e==="A"?'<circle cx="12" cy="-9" r="4.3" fill="#fff8dd" stroke="none"/><path d="M12-18V-16M12-2V0M4-9H6M18-9H20M6-15L7-14M16-5L17-4" stroke="#fff8dd" stroke-width="1.8"/>':'<path d="M13-17A7.3 7.3 0 1 0 20-8Q10-7 13-17Z" stroke="none" fill="#f8ffff"/>'}
+      <path d="M-36 13Q0 20 42 9L42 13Q5 24-35 17Z" fill="${t.high}" stroke-width="2.7"/>
+      <circle cx="21" cy="26" r="2.7" fill="${t.shine}" stroke-width="1.7"/>
+      <circle cx="8" cy="28" r="2.6" fill="${t.shine}" stroke-width="1.6"/>
+      <path d="M-43 29Q-39 27-35 30T-26 32M22 35Q28 37 37 31L43 32" stroke="#cbfff4" stroke-width="2.8" fill="none"/>
+      <path d="M-26 39Q-11 35 6 39L17 38" stroke="${t.high}" opacity=".65" stroke-width="2.3" fill="none"/>
+    </g>`}const Q=e=>document.getElementById(e),I=Object.entries(H).map(([e,t])=>M("sail"+e,[[0,t.shine],[.35,t.high],[.69,t.color],[1,t.shade]],'x1=".1" x2=".85" y1=".1" y2=".9"')+M("hull"+e,[[0,t.color],[.2,t.shade],[1,t.dark]])+q("lantern"+e,t.color,.89)).join(""),B=z(0).replace(/^<svg [^>]+>/,"").replace(/<\/svg>\s*$/,""),x=(e,t,a,l,g,L)=>{const s=H[e].pop;return`<g transform="translate(${t} ${a}) scale(${l})">
+   <ellipse cy="31" rx="55" ry="14" fill="#02162a" opacity=".55"/>
+   <ellipse cy="31" rx="60" ry="15" fill="none" stroke="${s}" stroke-width="1.2" opacity=".55" stroke-dasharray="38 12 24 40"/>
+   <g transform="scale(${g} 1) rotate(${L})">${C(e)}</g></g>`},P=`<g transform="translate(0 -58)">${B}</g>
+<defs><linearGradient id="read" x2="1" y2=".5"><stop stop-color="#020f26" stop-opacity=".74"/><stop offset="1" stop-color="#071e3c" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#read)" d="M0 0H1600V900H0Z"/>
+<g stroke="#a8ebea" fill="none" stroke-width="4.4" stroke-linecap="round">
+ <path opacity=".6" d="M96 747 C300 699 455 753 609 770S942 755 1088 626S1269 560 1392 584" stroke-dasharray="5 19"/>
+</g>
+${h(129,169,22)}${h(187,164,11,"#98e9e7")}${h(1118,299,22)}${h(1163,265,10,"#98e9e7")}
+<g font-family="Georgia,serif" font-size="168" fill="#fff0c9" letter-spacing="-5" stroke="#092540" stroke-opacity=".5" stroke-width="6" paint-order="stroke">
+ <text x="109" y="350">One Wind</text><text x="116" y="510" font-size="188" font-style="italic" fill="#adffed">Behind</text>
+</g>
+<g font-family="Arial,sans-serif" font-weight="600" font-size="25" letter-spacing="4" fill="#ffe8b3">
+ <text x="129" y="604">TWO BOATS. ONE DELAYED MOVE.</text></g>
+${x("B",862,596,4.8,-1,-6)}${x("A",1284,459,6.5,1,4)}`,R=`<rect width="512" height="512" fill="#0c2847"/>
+<g transform="translate(-310 -19) scale(.61)">${B}</g><path d="M0 0H512V512H0Z" fill="#031433" opacity=".24"/>
+<path d="M-32 481Q59 441 181 433T375 275L540 204" fill="none" stroke="#cae8dc" opacity=".65" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 16"/>
+${h(75,109,34)}${h(131,65,15,"#80eeee")}${h(424,384,26,"#a0fff7")}
+${x("A",334,180,3.36,1,4)}${x("B",152,351,3.02,-1,-4)}`;async function j(e,t,a,l){const g=`<svg xmlns="http://www.w3.org/2000/svg" width="${t}" height="${a}" viewBox="0 0 ${t} ${a}"><defs>${I}</defs>${l}</svg>`,L=new Image;L.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(g),await L.decode();const s=document.createElement("canvas");s.width=t,s.height=a,s.getContext("2d").drawImage(L,0,0,t,a);const u=await new Promise(m=>s.toBlob(m,"image/png"));if(!u)throw Error("PNG unavailable");const k=Q(e),p=Q(e+"-link");k.src=URL.createObjectURL(u),await k.decode(),p.href=k.src,p.target="_blank",p.rel="noopener",p.hidden=!1}Promise.all([j("wide",1600,900,P),j("square",512,512,R)]).then(()=>{Q("status").hidden=!0}).catch(()=>{Q("status").textContent="Artwork could not render. Please try a current version of Chrome or Safari."})})();</script></body></html>
