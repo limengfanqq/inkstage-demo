@@ -1,0 +1,10 @@
+{
+  "title": "一次排查练习",
+  "nodes": [
+    {"text": "入口", "choices": [{"text":"左转", "to":1},{"text":"直行","to":3}]},
+    {"text": "长廊", "choices": [{"text":"向前","to":2}]},
+    {"text": "旧门", "choices": [{"text":"返回","to":1},{"text":"开门","to":9}]},
+    {"text": "出口", "ending":"天亮"},
+    {"text": "漏掉的剧情", "ending":"另一种结局"}
+  ]
+}
