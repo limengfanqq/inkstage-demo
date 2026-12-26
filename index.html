@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17181c">
+<meta name="description" content="三篇可互动的原创短篇。更换主题，改动局部，回到任一版本。">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>叙场 Inkstage · 互动叙事工作台</title>
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="river.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="ink.js"></script>
+</head><body>
+<header id="header">
+  <button class="logo" id="about" title="关于叙场"><img src="mark.svg" alt="" width="31" height="31"><b>叙场</b><span>INKSTAGE</span></button>
+  <span class="hair"></span>
+  <button id="library" class="subtle" aria-label="切换作品"><span id="workTitle">雾渡夜航</span><i data-i="down"></i></button>
+  <button id="upload" class="subtle" title="导入作品"><i data-i="file"></i><span>导入 JSON</span></button>
+  <div id="device"><button id="desk" aria-label="桌面画幅" title="桌面画幅" aria-pressed="true"><i data-i="monitor"></i></button><button id="phone" aria-label="手机画幅 390×844" title="手机画幅 390×844" aria-pressed="false"><i data-i="phone"></i></button></div>
+  <div class="push"></div>
+  <button id="undo" title="撤销（⌘ Z）" aria-label="撤销"><i data-i="undo"></i></button>
+  <button id="redo" title="重做（⌘ ⇧ Z）" aria-label="重做"><i data-i="redo"></i></button>
+  <button id="history" title="版本历史" aria-label="版本历史"><i data-i="history"></i><span id="ver"></span></button>
+  <span class="hair end"></span>
+  <button id="run" aria-label="沉浸试读" class="solid"><i data-i="play"></i><span>沉浸试读</span></button>
+</header>
+<main>
+  <div id="bench">
+    <div id="viewport">
+      <article id="scene" aria-label="故事画面">
+        <div id="art"></div><div class="shade"></div>
+        <div class="headblock">
+          <div class="inscription"><b id="seal"></b><div><h1 id="title"></h1><div class="location"><span id="place"></span><b></b><span id="clock"></span></div></div></div>
+          <div class="tools"><button id="log" title="查看足迹" aria-label="故事足迹"><i data-i="book"></i></button><button id="restart" title="重新开始故事" aria-label="重新开始故事"><i data-i="restart"></i></button></div>
+        </div>
+        <div id="meters"></div>
+        <div class="dialogue" id="speech">
+          <svg class="corner" viewBox="0 0 40 40" aria-hidden="true"><path d="M0 35V0H35 M4 30V4H30 M4 14Q14 14 14 4 M7 7L9 9L7 11L5 9Z"/></svg>
+          <svg class="corner second" viewBox="0 0 40 40" aria-hidden="true"><path d="M0 35V0H35 M4 30V4H30 M4 14Q14 14 14 4 M7 7L9 9L7 11L5 9Z"/></svg>
+          <div class="line1"><span class="glyph" id="motif"></span><b id="speaker"></b><span id="ending"></span><span class="ruler"></span><small id="round"></small></div>
+          <p id="text" aria-live="polite"></p>
+          <div id="choices"></div>
+        </div>
+      </article>
+    </div>
+    <div id="phoneLabel">390 × 844<span></span></div>
+  </div>
+  <aside id="side">
+    <div class="top"><div><i data-i="tune"></i>界面编排</div><button id="export" class="textbutton" title="导出当前作品与界面设置"><i data-i="save"></i>导出</button><button id="closeSide" class="smallonly" aria-label="关闭编辑"><i data-i="close"></i></button></div>
+    <div class="rail">
+      <section>
+        <div class="sectionhead"><h2>主题方向</h2><button id="explain">查看构思</button></div>
+        <div id="themeCards"></div>
+        <div id="layouts" class="selectrow" aria-label="状态栏布局">
+          <button data-position="top"><i data-i="top"></i>顶栏</button>
+          <button data-position="side"><i data-i="left"></i>侧栏</button>
+          <button data-position="bottom"><i data-i="bottom"></i>底栏</button>
+        </div>
+      </section>
+      <section>
+        <div class="sectionhead"><h2>剧情状态</h2><button id="stress">试填长数值</button></div>
+        <div id="numbers"></div>
+      </section>
+      <section class="commands">
+        <div class="sectionhead"><h2>对话修改</h2><button id="examples">全部指令</button></div>
+        <div id="feedback" aria-live="polite"></div>
+        <div id="suggestions"></div>
+      </section>
+    </div>
+    <div class="foot">
+      <form id="prompt"><textarea id="input" rows="2" maxlength="1000" aria-label="修改指令" placeholder="试试「对白字号调到20」"></textarea><button type="submit" aria-label="应用指令" title="应用指令"><i data-i="spark"></i>应用</button></form>
+      <div class="disclaimer"><button id="how"><i data-i="info"></i><span id="mode">本机规则解析</span></button><button id="inquiry">联系交流</button></div>
+    </div>
+  </aside>
+</main>
+<footer id="mobileTools"><button id="switch">切换故事</button><button id="edit" class="solid"><i data-i="tune"></i>编辑界面</button></footer>
+<button id="leave"><i data-i="close"></i>退出试读</button>
+<dialog id="modal" aria-labelledby="modalTitle"><div class="modalheader"><h2 id="modalTitle"></h2><button id="dismiss" aria-label="关闭弹窗"><i data-i="close"></i></button></div><div id="body"></div></dialog>
+<div id="toast" role="status"></div>
+<noscript>请启用 JavaScript 体验互动故事。</noscript>
+</body></html>
